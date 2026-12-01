@@ -55,7 +55,7 @@
     <ItemGroup>
         <PackageReference Include="Microsoft.Maui.Essentials" Version="11.0.10" />
         <PackageReference Include="Soenneker.Asyncs.Initializers" Version="11.0.148" />
-        <PackageReference Include="Soenneker.Gen.EnumValues" Version="11.0.68" />
+        <PackageReference Include="Soenneker.Gen.EnumValues" Version="11.0.69" />
     </ItemGroup>
 
     <ItemGroup Condition="'$(TargetFramework)' == 'net11.0-android'">
