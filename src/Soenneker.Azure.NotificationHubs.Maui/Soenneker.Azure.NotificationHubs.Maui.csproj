@@ -54,7 +54,7 @@
 
     <ItemGroup>
         <PackageReference Include="Microsoft.Maui.Essentials" Version="11.0.20" />
-        <PackageReference Include="Soenneker.Asyncs.Initializers" Version="11.0.153" />
+        <PackageReference Include="Soenneker.Asyncs.Initializers" Version="11.0.159" />
         <PackageReference Include="Soenneker.Gen.EnumValues" Version="11.0.72" />
     </ItemGroup>
 
