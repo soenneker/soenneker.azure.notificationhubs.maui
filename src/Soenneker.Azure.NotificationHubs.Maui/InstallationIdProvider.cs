@@ -19,7 +19,15 @@ internal sealed class InstallationIdProvider : IAzureNotificationHubMauiInstalla
         _initializer = new AsyncInitializer(Initialize);
     }
 
-    public async ValueTask<string> GetInstallationId(CancellationToken cancellationToken = default)
+    public ValueTask<string> GetInstallationId(CancellationToken cancellationToken = default)
+    {
+        if (!cancellationToken.IsCancellationRequested && Volatile.Read(ref _installationId) is { } id)
+            return new ValueTask<string>(id);
+
+        return GetInitializedId(cancellationToken);
+    }
+
+    private async ValueTask<string> GetInitializedId(CancellationToken cancellationToken)
     {
         await _initializer.Init(cancellationToken).ConfigureAwait(false);
         return _installationId!;
@@ -35,6 +43,6 @@ internal sealed class InstallationIdProvider : IAzureNotificationHubMauiInstalla
             await SecureStorage.Default.SetAsync(AzureNotificationHubMauiSecureStorage.InstallationIdKey, installationId).ConfigureAwait(false);
         }
 
-        _installationId = installationId;
+        Volatile.Write(ref _installationId, installationId);
     }
 }

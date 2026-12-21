@@ -30,6 +30,8 @@ internal sealed class InstallationProvider : IAzureNotificationHubMauiInstallati
         string installationId = await _installationIdProvider.GetInstallationId(cancellationToken).ConfigureAwait(false);
         AzureNotificationHubMauiPushChannel channel = await _pushChannelProvider.GetPushChannel(cancellationToken).ConfigureAwait(false);
 
+        IAppInfo app = AppInfo.Current;
+        IDeviceInfo device = DeviceInfo.Current;
         var metadata = new Dictionary<string, string>(_options.Value.Metadata, System.StringComparer.Ordinal);
 
         return new AzureNotificationHubMauiInstallation
@@ -37,17 +39,17 @@ internal sealed class InstallationProvider : IAzureNotificationHubMauiInstallati
             InstallationId = installationId,
             Platform = channel.Platform,
             PushChannel = channel.PushChannel,
-            AppIdentifier = AppInfo.Current.PackageName,
-            AppName = AppInfo.Current.Name,
-            AppVersion = AppInfo.Current.VersionString,
-            AppBuild = AppInfo.Current.BuildString,
-            DeviceManufacturer = DeviceInfo.Current.Manufacturer,
-            DeviceModel = DeviceInfo.Current.Model,
-            DeviceName = DeviceInfo.Current.Name,
-            DevicePlatform = DeviceInfo.Current.Platform.ToString(),
-            DeviceVersion = DeviceInfo.Current.VersionString,
-            DeviceIdiom = DeviceInfo.Current.Idiom.ToString(),
-            DeviceType = DeviceInfo.Current.DeviceType.ToString(),
+            AppIdentifier = app.PackageName,
+            AppName = app.Name,
+            AppVersion = app.VersionString,
+            AppBuild = app.BuildString,
+            DeviceManufacturer = device.Manufacturer,
+            DeviceModel = device.Model,
+            DeviceName = device.Name,
+            DevicePlatform = device.Platform.ToString(),
+            DeviceVersion = device.VersionString,
+            DeviceIdiom = device.Idiom.ToString(),
+            DeviceType = device.DeviceType.ToString(),
             Metadata = metadata
         };
     }

@@ -16,17 +16,18 @@ internal static class AzureNotificationHubMauiSecureStorage
         cancellationToken.ThrowIfCancellationRequested();
 
         string? platformText = await SecureStorage.Default.GetAsync(PushChannelPlatformKey).ConfigureAwait(false);
-        string? pushChannel = await SecureStorage.Default.GetAsync(PushChannelKey).ConfigureAwait(false);
 
         cancellationToken.ThrowIfCancellationRequested();
 
-        if (string.IsNullOrWhiteSpace(platformText) || string.IsNullOrWhiteSpace(pushChannel))
+        if (string.IsNullOrWhiteSpace(platformText))
             return null;
 
         if (!AzureNotificationHubMauiPlatform.TryFromValue(platformText, out AzureNotificationHubMauiPlatform? platform))
             return null;
 
-        return new AzureNotificationHubMauiPushChannel(platform, pushChannel);
+        string? pushChannel = await SecureStorage.Default.GetAsync(PushChannelKey).ConfigureAwait(false);
+        cancellationToken.ThrowIfCancellationRequested();
+        return string.IsNullOrWhiteSpace(pushChannel) ? null : new AzureNotificationHubMauiPushChannel(platform, pushChannel);
     }
 
     internal static async ValueTask SetPushChannel(AzureNotificationHubMauiPlatform platform, string pushChannel, CancellationToken cancellationToken = default)
